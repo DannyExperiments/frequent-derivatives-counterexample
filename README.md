@@ -1,5 +1,8 @@
 # A Growth-Condition Counterexample for Frequent Hypercyclicity of Weighted Derivatives
 
+[![Repository verification](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/verify.yml)
+[![Replay verification](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/replay.yml)
+[![PDF build](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/pdf.yml)
 [![DOI](visualization/version-doi.svg)](https://doi.org/10.5281/zenodo.24624850)
 
 We construct positive integer weights with nth roots tending to 1. For every entire function, the weighted derivatives visit a fixed neighborhood of the constant 1 at most once per square-indexed block. The visits have zero upper Banach density.
