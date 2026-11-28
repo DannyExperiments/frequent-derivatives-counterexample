@@ -1,5 +1,6 @@
 # A Growth-Condition Counterexample for Frequent Hypercyclicity of Weighted Derivatives
 
+[![Lean · one return per square block](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/lean.yml)
 [![Repository verification](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/verify.yml)
 [![Replay verification](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/frequent-derivatives-counterexample/actions/workflows/pdf.yml)
@@ -16,3 +17,7 @@ This gives a negative answer to Q2337 and to the preceding question in §4 of Be
 For example, time 7 reads the constant coefficient, and time 5 reads the quadratic coefficient. Both depend on the same value of the seventh derivative at zero. The fixed open neighborhood would require the ratio of the two weights to be strictly below 2!, while the construction gives 36.
 
 The paper also gives a factorial-weight counterexample and proves a sufficient ratio condition on a positive-density subsequence for differentiation. Commands and their scope are recorded in [Reproducibility](REPRODUCIBILITY.md). [Scope and limitations](CLAIM_SCOPE_AND_LIMITATIONS.md) · [AI disclosure](AI_DISCLOSURE.md)
+
+## Lean verification
+
+Lean checks the explicit natural-number weights, the factorial bound throughout each square block, and at most one visit per block given the strict coefficient inequality for two visits. Cauchy estimates, root growth and the upper Banach density argument remain in the paper. [Source and replay](formalization/README.md)
