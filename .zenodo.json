@@ -1,0 +1,23 @@
+{
+  "title": "A Growth-Condition Counterexample for Frequent Hypercyclicity of Weighted Derivatives",
+  "creators": [
+    {
+      "name": "DannyExperiments"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "keywords": [
+    "frequent hypercyclicity",
+    "frequent universality",
+    "weighted derivatives",
+    "entire functions",
+    "upper Banach density",
+    "Cauchy coefficient estimate",
+    "operator dynamics",
+    "Q2337",
+    "MacLane differentiation"
+  ],
+  "description": "Explicit positive integer weights with nth roots tending to one preclude frequent hypercyclicity of weighted differentiation. A coefficient shared by two potential visits forces a factorial ratio bound, contradicted within every square-indexed block."
+}

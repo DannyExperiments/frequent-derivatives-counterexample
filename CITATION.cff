@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research record, please cite this version."
+title: "A Growth-Condition Counterexample for Frequent Hypercyclicity of Weighted Derivatives"
+authors:
+  - name: DannyExperiments
+type: software
+version: 1.0.0
+date-released: 2026-11-28
+doi: 10.5281/zenodo.24624850
+repository-code: "https://github.com/DannyExperiments/frequent-derivatives-counterexample"
+keywords:
+  - frequent hypercyclicity
+  - frequent universality
+  - weighted derivatives
+  - entire functions
+  - upper Banach density
+  - Cauchy coefficient estimate
+  - operator dynamics
+  - Q2337

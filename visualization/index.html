@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the weighted derivative counterexample</title>
+<style>
+:root{color-scheme:light;--ink:#102e34;--muted:#476069;--paper:#f9f6ec;--green:#086e62;--orange:#b84c29}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;margin:0}
+main{max-width:850px;margin:auto;padding:clamp(18px,5vw,55px)}h1{font-family:Georgia,serif;font-size:clamp(29px,6vw,49px);line-height:1.08;margin:.2em 0 .4em}p{max-width:65ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:12px 0}
+label{display:flex;flex-direction:column;font-weight:650}select,button,input{accent-color:var(--green);font:inherit}button,select{border:1px solid var(--green);border-radius:6px;background:#fff;color:var(--ink);padding:5px 9px}button{cursor:pointer}
+canvas{width:100%;height:auto;border:1px solid #bdd0ca;border-radius:10px;background:#fffdf7;touch-action:pan-y}
+output{display:block;background:#e4efe9;padding:.75em 1em;border-radius:6px}
+small{color:var(--muted)}a{color:var(--green)}code{font-size:.94em}
+</style>
+<main>
+<small>Q2337 · Frequent hypercyclicity</small>
+<h1>One return per block</h1>
+<p>Pick two times in the same block. Their visits to the disk-norm neighborhood of 1 would impose incompatible bounds on the same derivative at zero.</p>
+<div class="controls">
+<label>Block k <select id="block"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>First time n <select id="first"></select></label>
+<label>Second time m <select id="second"></select></label>
+<label>View angle <input id="azimuth" type="range" min="-65" max="65" value="-25"></label>
+<button id="reset" type="button">Reset view</button>
+</div>
+<canvas id="chart" width="740" height="345" role="img" aria-label="Three-dimensional blocks. Each bar marks one time and its logarithmic weight. Two selected times are joined by an arc."></canvas>
+<p><output id="result" aria-live="polite"></output></p>
+<p>The constant term at time <var>m</var> has magnitude greater than 1/2. The shared derivative contributes the degree <var>d</var> coefficient at time <var>n</var>, multiplied by <code>cₙ/(cₘ d!)</code>. The first visit would require that coefficient to have magnitude less than 1/2.</p>
+<small>Bars use the logarithm of the weight. Rows represent three consecutive blocks.</small>
+</main>
+<script>
+"use strict";
+const block = document.getElementById("block");
+const first = document.getElementById("first");
+const second = document.getElementById("second");
+const azimuth = document.getElementById("azimuth");
+const canvas = document.getElementById("chart");
+const context = canvas.getContext("2d");
+const result = document.getElementById("result");
+
+function fillTimes(select, lo, hi, preferred) {
+  select.replaceChildren();
+  for (let n = lo; n <= hi; n += 1) select.add(new Option(String(n), String(n)));
+  select.value = String(Math.min(hi, Math.max(lo, preferred)));
+}
+
+function resetTimes() {
+  const k = Number(block.value);
+  const lo = k * k;
+  const hi = lo + 2 * k;
+  fillTimes(first, lo, hi - 1, lo + 1);
+  fillTimes(second, lo + 2, hi, Math.min(lo + 3, hi));
+}
+
+function draw() {
+  const k = Number(block.value);
+  const n = Number(first.value);
+  const m = Number(second.value);
+  const d = m - n;
+  const ratio = BigInt(2 * k + 2) ** BigInt(d);
+  let factorial = 1n;
+  for (let j = 2n; j <= BigInt(d); j += 1n) factorial *= j;
+  result.textContent = `n = ${n}, m = ${m}, d = ${d}. The ratio cₙ/cₘ = ${ratio}, while d! = ${factorial}. Both visits would require cₙ/cₘ < d!.`;
+
+  const angle = Number(azimuth.value) * Math.PI / 180;
+  const rows = [k - 1, k, k + 1].filter(j => j > 0);
+  const maxHeight = (2 * k + 2) * Math.log(2 * k + 4);
+  const spacing = 350 / (2 * k + 3);
+  const points = [];
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.lineWidth = 2;
+  context.font = "15px system-ui";
+  context.fillStyle = "#476069";
+  context.fillText("Bar height = log(weight)", 19, 24);
+  for (const j of rows) {
+    const depth = (j - k) * 77;
+    const baseline = 246 + depth * 0.55;
+    const start = 370 - (j + 0.5) * spacing * Math.cos(angle) + depth * Math.sin(angle);
+    context.strokeStyle = "#bfd1ca";
+    context.beginPath();
+    context.moveTo(start - 12, baseline + 6);
+    context.lineTo(start + (2 * j + 1) * spacing * Math.cos(angle), baseline + 6);
+    context.stroke();
+    context.fillStyle = "#476069";
+    context.fillText(`B${j}`, start - 36, baseline + 10);
+    for (let i = 0; i <= 2 * j; i += 1) {
+      const time = j * j + i;
+      const x = start + i * spacing * Math.cos(angle);
+      const y = baseline - (2 * j - i) * Math.log(2 * j + 2) * 115 / maxHeight;
+      const selected = time === n || time === m;
+      context.strokeStyle = selected ? "#b84c29" : (j === k ? "#086e62" : "#a1b7b1");
+      context.lineWidth = selected ? 5 : 3;
+      context.beginPath();
+      context.moveTo(x, baseline);
+      context.lineTo(x, y - 4);
+      context.stroke();
+      if (selected) {
+        points.push([x, y - 4]);
+        context.fillStyle = "#8c3115";
+        context.fillText(String(time), x - 6, baseline + 25);
+      }
+    }
+  }
+  const [[x1,y1],[x2,y2]] = points;
+  context.strokeStyle = "#b84c29";
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(x1,y1);
+  context.quadraticCurveTo((x1+x2)/2,Math.min(y1,y2)-66,x2,y2);
+  context.stroke();
+}
+block.addEventListener("change", () => { resetTimes(); draw(); });
+first.addEventListener("change", () => {
+  const k = Number(block.value);
+  fillTimes(second, Number(first.value) + 1, k * k + 2 * k, Number(second.value));
+  draw();
+});
+second.addEventListener("change", draw);
+azimuth.addEventListener("input", draw);
+document.getElementById("reset").addEventListener("click", () => { azimuth.value = "-25"; draw(); });
+resetTimes();
+draw();
+</script>
+</html>

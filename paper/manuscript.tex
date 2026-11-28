@@ -1,0 +1,182 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\usepackage{amssymb}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Hc}{H(\mathbb C)}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\title[Frequent Hypercyclicity of Weighted Derivatives]{A Growth-Condition Counterexample for Frequent
+Hypercyclicity of Weighted Derivatives}
+\author{DannyExperiments}
+\date{28 November 2026}
+\begin{document}
+\begin{abstract}
+We construct positive integer weights $c_n$ with $c_n^{1/n}\to 1$ such
+that the weighted derivatives $c_nD^n$ on the space of entire functions
+are not frequently hypercyclic. For every entire function a fixed open
+neighborhood of the constant $1$ has at most one return per square-indexed
+block and has zero upper Banach return density. This answers two
+questions of Bernal-Gonz\'alez, Calder\'on-Moreno and Prado-Bassas.
+We also give a factorial-weight counterexample and sufficient conditions
+for frequent hypercyclicity based on ratios along a positive-density
+subsequence.
+\end{abstract}
+\maketitle
+
+\section{Problem and notation}
+Write $\Hc$ for the space of entire functions with the compact-open
+topology and $D$ for differentiation. Let
+$\norm{g}{R}=\sup_{|z|\le R}|g(z)|$ for $R>0$.
+For a set $A\subset\mathbb N=\{1,2,\ldots\}$ define
+\[
+\underline d(A)=\liminf_{N\to\infty}\frac{|A\cap[1,N]|}{N},
+\qquad
+d^*(A)=\limsup_{N\to\infty}\sup_{M\ge0}
+\frac{|A\cap[M+1,M+N]|}{N}.
+\]
+A vector $f$ for $(T_n)$ is frequently hypercyclic if the set of times
+$n$ with $T_nf\in V$ has positive lower density for every nonempty open
+$V$. Reiterative hypercyclicity uses positive upper Banach density $d^*$,
+and upper frequent hypercyclicity uses positive upper natural density.
+
+In \cite[\S 4, item~2]{bcp}, Bernal-Gonz\'alez, Calder\'on-Moreno and
+Prado-Bassas ask whether $(c_nD^n)$ is frequently hypercyclic whenever
+$c_n\ne0$ and $n|c_n|^{1/n}\to\infty$.
+Their preceding question asks whether a positive lower and finite upper
+bound on the limiting $n$th roots is sufficient for frequent
+hypercyclicity of $(c_n\Phi(D)^n)$. Our integer weights give a negative
+answer to both, taking $\Phi(z)=z$ in the first item of that section.
+
+\section{The coefficient shared by two visits}
+Let $V=\{g\in\Hc:\norm{g-1}{1}<1/2\}$.
+\begin{lemma}
+If $c_n,c_m\ne0$, $n<m$, and $c_nD^nf,c_mD^mf\in V$, then
+$|c_n/c_m|<(m-n)!$.
+\end{lemma}
+\begin{proof}
+Put $d=m-n\ge1$. The constant term at time $m$ gives
+$|c_m f^{(m)}(0)|>1/2$. The coefficient of $z^d$ in $c_nD^nf-1$ is
+$c_n f^{(m)}(0)/d!$ because $d\ge1$. By Cauchy's estimate on the unit
+circle its absolute value is $<1/2$. Dividing the two bounds gives
+$|c_n/c_m|<d!$.
+\end{proof}
+
+\begin{theorem}
+There are positive integer weights $c_n$ with $c_n^{1/n}\to1$ such that,
+for every $f\in\Hc$, returns to $V$ have zero upper Banach density.
+\end{theorem}
+\begin{proof}
+For $k\ge1$ partition the positive integers into
+$B_k=\{k^2,\ldots,(k+1)^2-1\}$. Set
+\[
+c_n=(2k+2)^{(k+1)^2-1-n}\qquad (n\in B_k).
+\]
+On $B_k$ we have $0\le \log(c_n)/n\le 2k\log(2k+2)/k^2\to0$.
+Consequently $c_n^{1/n}\to1$ and $nc_n^{1/n}\to\infty$.
+
+For $n<m$ in $B_k$ the ratio is $c_n/c_m=(2k+2)^{m-n}\ge(m-n)!$,
+since $m-n\le2k$. The lemma allows at most one return per block. There
+are $\lfloor\sqrt N\rfloor$ blocks started through time $N$.
+For a uniform-in-start estimate, fix a positive integer $L$. There are
+only finitely many blocks shorter than $L$. An interval of $N$
+consecutive times contains at most $N/L$ complete blocks of length at
+least $L$, and intersects at most two such blocks incompletely. Dividing
+the return bound by $N$, taking the supremum over starts and then
+letting $N\to\infty$ gives $d^*\le 1/L$. Let $L\to\infty$.
+\end{proof}
+
+\paragraph{Worked example.} In $B_2=\{4,5,6,7,8\}$ the weights are
+$6^4,6^3,6^2,6,1$. Two returns at times $5$ and $7$ would require
+$c_5/c_7<2!$ while $c_5/c_7=36$. The derivative $f^{(7)}(0)$ serves
+as the constant term at time $7$ and, after scaling and division by
+$2!$, as the quadratic term at time $5$.
+
+\paragraph{A factorial alternative.} Let $c_n=(n!)^{-1/2}$. The bound
+$n!\le n^n$ implies $n c_n^{1/n}\ge\sqrt n$. For each fixed $d\ge1$,
+the ratio $c_n/c_{n+d}=\sqrt{(n+1)\cdots(n+d)}$ eventually exceeds $d!$.
+Given $K$, choose one threshold for all $1\le d\le K$. Late return times
+are then more than $K$ apart. Every interval of length $N$ has at most
+$1+N/K$ late returns plus a uniform finite initial contribution.
+This proves zero upper Banach density by taking $N\to\infty$ followed
+by $K\to\infty$. The adjacent ratios are at most $1$ and tend to $0$.
+Since $n!\ge(n/2)^{\lfloor n/2\rfloor}$, these weights have $n$th roots
+tending to $0$.
+
+\section{A sufficient ratio condition for differentiation}
+\begin{theorem}
+Let $c_n\ne0$. Suppose $E=\{n_1<n_2<\cdots\}$ has positive lower density
+and some $A\ge1$ satisfies, for every $i<j$,
+\[
+|c_{n_i}/c_{n_j}|\le A^{n_j-n_i}.
+\]
+Then $(c_nD^n)$ is frequently hypercyclic on $\Hc$.
+\end{theorem}
+\begin{proof}
+Apply the frequent universality criterion in \cite[Theorem 2.1]{bcp}
+to $T_j=c_{n_j}D^{n_j}$ and the dense set of polynomials. Write $J$
+for integration from $0$, and set $S_jP=c_{n_j}^{-1}J^{n_j}P$ and
+$S_0P=0$. If $P(z)=\sum_\ell a_\ell z^\ell$ then
+\[
+\norm{J^dP}{R}\le \left(\sum_\ell |a_\ell|R^\ell\right)\frac{R^d}{d!},
+\]
+since the integration coefficient is $\ell!/(\ell+d)!\le1/d!$.
+
+In the backward sums $T_kS_{k-h}P$ the term vanishes when $k-h=0$
+or $h>\deg P$, because the derivative excess is $n_k-n_{k-h}\ge h$
+when $k-h\ge1$. In the forward sums, $T_kS_{k+h}P$ is
+$(c_{n_k}/c_{n_{k+h}})J^dP$ with $d=n_{k+h}-n_k\ge h$.
+The above estimate and the ratio hypothesis majorize it by
+$(\sum_\ell |a_\ell|R^\ell)(AR)^d/d!$. The gaps $d$ are distinct for
+fixed $k$, so the exponential tail proves uniform unconditional
+summability. Taking $i=1$ in the ratio bound likewise bounds the series
+of $S_jP$ by a subseries of an exponential on each disk. Finally
+$T_jS_jP=P$. These verify all conditions of the cited criterion.
+
+For any nonempty open set, let the visit set in subsequence indices
+have positive lower density $\delta$. Through time $N$ the number
+of original visits is at least the number of those visits among the
+first $|E\cap[1,N]|$ subsequence indices. The lower density of original
+visits is therefore at least $\delta\underline d(E)>0$.
+\end{proof}
+
+A positive eventual lower bound for $|c_{n+1}/c_n|$ yields the ratio
+condition on a cofinite $E$ by multiplying adjacent inequalities.
+A second way to obtain it is to assume $\liminf |c_n|^{1/n}>0$ and
+$\limsup |c_{n+1}/c_n|<\infty$. Choose $a\ge0$ such that
+$\log|c_n|\ge-an$ eventually and $b>a$. Set $x_n=\log|c_n|+bn$.
+The increments of $x_n$ are bounded above by some $H>0$ and eventually
+$x_n\ge(b-a)n$. The strict upper record times, including $1$, have
+lower density at least $(b-a)/H$: the running maximum at $N$ is
+at least $x_N$, and every record after the first increases it by
+at most $H$. At record times monotonicity gives the ratio condition
+with $A=e^b$. For example, $c_n=2^{n-k^2}$ on $B_k$ satisfies the
+second condition while its adjacent ratios at block boundaries
+tend to zero.
+
+\section{Prior work and scope}
+The ordinary hypercyclicity criterion cited in \cite[\S4]{bcp}
+requires unboundedness of $n|c_n|^{1/n}$, which these counterexamples
+satisfy. The same paper's sparse example uses zero weights, and its
+Theorem 3.2(ii) provides a positive result with two adjacent ratio
+bounds. Restrictions on gaps between return times also appear for
+iterates of fixed weighted shifts \cite{br}. In the present setting
+the pair-dependent ratio $c_n/c_m$ comes from a shared derivative.
+The sufficient criteria above concern $D$, and follow from the
+published frequent universality criterion. The accompanying finite
+replay and interactive diagram illustrate the analytic estimates.
+
+\paragraph{Provenance.} The project attributes the supplied
+construction to ChatGPT Astra 6.2 (OpenAI). OpenAI Codex assisted
+with independent checking, the source audit, and preparation under
+human direction. DannyExperiments is the citation identity.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
